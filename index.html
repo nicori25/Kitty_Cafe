@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pastel">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitty Store 🎀</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎀%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/style/main.css">
+</head>
+<body>
+  <div id="header"></div>
+  <main>
+    <section class="hero">
+      <span class="float" style="left:8%;top:18%" aria-hidden="true">🧸</span>
+      <span class="float" style="right:9%;top:16%;--d:-1s" aria-hidden="true">🎒</span>
+      <span class="float" style="left:14%;bottom:14%;--d:-2s" aria-hidden="true">📓</span>
+      <span class="float" style="right:15%;bottom:12%;--d:-3s" aria-hidden="true">⭐</span>
+      <div>
+        <div class="bow" aria-hidden="true">
+          <svg viewBox="0 0 48 32">
+            <g fill="var(--pink)" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round">
+              <path d="M24 16C17 3 4 2 3 14c-1 9 11 14 21 2z"/>
+              <path d="M24 16c7-13 20-14 21-2 1 9-11 14-21 2z"/>
+              <circle cx="24" cy="16" r="5" fill="var(--gold)"/>
+            </g>
+          </svg>
+        </div>
+        <h1 class="word" aria-label="Kitty Café">Kitty Café</h1>
+        <p class="lead">Tienda de fans del mundo kawaii</p>
+        <div class="actions">
+          <a class="btn dark" href="productos.html">Ver productos</a>
+          <a class="btn ghost" href="#ubicacion">Ubicación</a>
+          <a class="btn ghost" href="#comentarios">Comentarios</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="nosotros">
+      <div class="wrap bento">
+        <div class="cell big">
+          <h2>Todo el mundo kawaii en un solo lugar</h2>
+          <p>Kitty Café es una tienda online de fans para fans de Hello Kitty y la estética kawaii. Juntamos peluches suavecitos, papelería para llenar de stickers, objetos para la casa, accesorios y ropa, todo en tonos pastel.</p>
+          <p>Guardá tus favoritos con el corazón, mirá cuánto stock queda de cada producto y armá tu carrito con envíos a todo el país.</p>
+          <a class="btn" href="productos.html">Ver productos</a>
+        </div>
+        <a class="cell" style="--t:#ffb3d1" href="productos.html?cat=Peluches"><span class="e">🧸</span>Peluches</a>
+        <a class="cell" style="--t:#ffe08a" href="productos.html?cat=Papelería"><span class="e">📓</span>Papelería</a>
+        <a class="cell" style="--t:#a8d4ff" href="productos.html?cat=Hogar"><span class="e">☕</span>Hogar</a>
+        <a class="cell" style="--t:#a8e6c8" href="productos.html?cat=Accesorios"><span class="e">🎒</span>Accesorios</a>
+        <a class="cell" style="--t:#cbb8ff" href="productos.html?cat=Ropa"><span class="e">👚</span>Ropa</a>
+        <div class="cell wide"><span class="e">🚚</span>Envío gratis desde $50.000 y cambios por 30 días</div>
+        <div class="cell"><span class="e">💳</span>Hasta 6 cuotas sin interés</div>
+      </div>
+    </section>
+
+    <div id="location-root"></div>
+    <div id="comments-root"></div>
+  </main>
+  <div id="footer"></div>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
