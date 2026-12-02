@@ -1,0 +1,38 @@
+========================================
+  Kitty Café — cómo arrancar el backend
+========================================
+
+El error "Failed to fetch" significa que el frontend
+no encuentra el API. Tenés que tener el backend corriendo.
+
+OPCIÓN RÁPIDA (recomendada, sin npm install):
+
+  cd Backend
+  node server-simple.mjs
+
+Deberías ver:
+  Kitty Café API (simple) → http://localhost:3001
+  Admin: admin@kittycafe.com / admin123
+
+En otra terminal, el frontend:
+
+  cd FrontEnd
+  npx serve .
+  # o:  python -m http.server 8080
+
+Abrí el navegador en la URL que te muestre (ej. http://localhost:3000)
+y andá a "Ingresar":
+
+  Email:    admin@kittycafe.com
+  Password: admin123
+
+Luego entrá a Admin.
+
+----------------------------------------
+Si el puerto 3001 está ocupado:
+
+  PORT=3002 node server-simple.mjs
+
+Y en el frontend, antes de cargar, en la consola del navegador:
+
+  window.KITTY_API_URL = 'http://localhost:3002'
