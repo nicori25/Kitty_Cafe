@@ -14,7 +14,7 @@ try {
 
 import express from "express";
 import cors from "cors";
-import { createOrder, getOrder } from "./orders.js";
+import { createOrder, getOrder, getOrderStatistics } from "./orders.js";
 import { register, authenticate, listUsers } from "./users.js";
 import { signToken, requireAuth, requireAdmin } from "./auth.js";
 import {
@@ -99,6 +99,10 @@ app.delete("/api/admin/products/:id", requireAdmin, (req, res) => {
   const ok = deleteProduct(req.params.id);
   if (!ok) return res.status(404).json({ error: "Producto no encontrado" });
   res.json({ ok: true });
+});
+
+app.get("/api/admin/statistics", requireAdmin, (_req, res) => {
+  res.json(getOrderStatistics(listProducts()));
 });
 
 app.get("/api/admin/users", requireAdmin, (_req, res) => {

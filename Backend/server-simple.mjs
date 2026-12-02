@@ -3,6 +3,7 @@
  * Uso:  node server-simple.mjs
  */
 import http from 'node:http';
+import { orderStatistics } from './src/statistics.js';
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -241,6 +242,10 @@ const server = http.createServer(async (req, res) => {
       const u = authUser(req);
       if (!u) return json(res, 401, { error: 'No autenticado' });
       if (u.role !== 'admin') return json(res, 403, { error: 'Solo administradores' });
+
+      if (method === 'GET' && path === '/api/admin/statistics') {
+        return json(res, 200, orderStatistics(orders, products));
+      }
 
       if (method === 'GET' && path === '/api/admin/users') {
         return json(res, 200, { users: users.map(publicUser) });

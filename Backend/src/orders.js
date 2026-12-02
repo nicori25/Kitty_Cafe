@@ -3,6 +3,7 @@
  * En producción: persistir en DB.
  */
 import { sendOrderConfirmation } from './mail.js';
+import { orderStatistics } from './statistics.js';
 
 const orders = new Map();
 let seq = 1000;
@@ -53,4 +54,8 @@ export async function createOrder(body) {
 
 export function getOrder(id) {
   return orders.get(String(id)) || null;
+}
+
+export function getOrderStatistics(products) {
+  return orderStatistics(orders.values(), products);
 }

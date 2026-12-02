@@ -4,6 +4,7 @@ import { initTheme, bindThemeSwitcher } from './theme.js';
 import { getUser, isAdmin, clearSession, api, fetchMe } from './auth.js';
 import { count } from './store.js';
 import { fmt } from '../components/productCard.js';
+import { renderStatistics } from './adminStatistics.js';
 
 initTheme();
 
@@ -19,7 +20,7 @@ function paintChrome() {
   });
 }
 
-let view = 'products'; // products | users | form
+let view = 'products';
 let editing = null;
 let products = [];
 let users = [];
@@ -56,6 +57,7 @@ function layout() {
     <h2>Panel admin</h2>
     <nav class="admin-nav">
       <button type="button" data-view="products" aria-current="${view === 'products' || view === 'form'}">Productos</button>
+      <button type="button" data-view="statistics" aria-current="${view === 'statistics'}">Estadísticas</button>
       <button type="button" data-view="users" aria-current="${view === 'users'}">Usuarios</button>
       <button type="button" data-view="new">+ Nuevo producto</button>
     </nav>
@@ -69,6 +71,20 @@ function layout() {
 function renderPanel() {
   const panel = $('#admin-panel');
   if (!panel) return;
+
+  if (view === 'statistics') {
+    panel.innerHTML = '<p role="status">Cargando estadísticas…</p>';
+    api('/api/admin/statistics')
+      .then((data) => {
+        if (panel.isConnected) renderStatistics(panel, data);
+      })
+      .catch(() => {
+        if (panel.isConnected) {
+          panel.innerHTML = '<p role="alert">No se pudieron cargar las estadísticas.</p><button type="button" class="btn ghost" data-view="statistics">Reintentar</button>';
+        }
+      });
+    return;
+  }
 
   if (view === 'users') {
     panel.innerHTML = `
